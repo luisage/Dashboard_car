@@ -11,7 +11,7 @@ export default async function ReportesPage() {
     redirect('/') // Si no es admin, lo mandamos al inicio
   }
   // Obtener usuarios con edad de la DB
-  const usuarios = await prisma.user.findMany({
+  /*const usuarios = await prisma.user.findMany({
     where: { age: { not: 0 } },
     select: { age: true }
   });
@@ -25,7 +25,7 @@ export default async function ReportesPage() {
   ];
 
   const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
-
+*/
   return (
     <div className="space-y-8">
       <header>
@@ -38,7 +38,7 @@ export default async function ReportesPage() {
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
           <h3 className="text-lg font-semibold mb-6 text-gray-800">Usuarios por Rango de Edad</h3>
           <div className="h-80 w-full">
-            <ChartWrapper data={data} colors={COLORS} />
+            {/*<ChartWrapper data={data} colors={COLORS} /> */}
           </div>
         </div>
       </div>

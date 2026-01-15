@@ -6,7 +6,7 @@ import { registrarUsuario } from './actions'
 
 export default function LoginPage() {
   const [isRegister, setIsRegister] = useState(false)
-  const [formData, setFormData] = useState({ email: '', password: '', name: '' })
+  const [formData, setFormData] = useState({ usuario: '', password: '', name: '' })
   const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -24,7 +24,7 @@ export default function LoginPage() {
     } else {
       // Lógica de Login (NextAuth)
       const res = await signIn('credentials', {
-        email: formData.email,
+        usuario: formData.usuario,
         password: formData.password,
         redirect: false
       })
@@ -53,9 +53,9 @@ export default function LoginPage() {
             />
           )}
           <input 
-            type="email" placeholder="Email" required
+            type="text" placeholder="Usuario" required
             className="w-full p-3 border rounded-lg"
-            onChange={(e) => setFormData({...formData, email: e.target.value})}
+            onChange={(e) => setFormData({...formData, usuario: e.target.value})}
           />
           <input 
             type="password" placeholder="Contraseña" required

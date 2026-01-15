@@ -73,27 +73,27 @@ export default function Sidebar() {
           </Link>
           )}
 
-          <Link href="/historial" onClick={() => setIsOpen(false)}>
+          <Link href="/clientes" onClick={() => setIsOpen(false)}>
             <NavItem 
               icon={<ClipboardClock size={18} />} 
-              label="Historial de apuestas" 
-              active={pathname === '/historial'} 
+              label="Clientes" 
+              active={pathname === '/clientes'} 
             />
           </Link>
 
-          <Link href="/depositos" onClick={() => setIsOpen(false)}>
+          <Link href="/ventas" onClick={() => setIsOpen(false)}>
             <NavItem 
                 icon={<BanknoteArrowDown size={18} />} 
-                label="Depósitos y cobros" 
-                active={pathname === '/depositos'} 
+                label="Ventas" 
+                active={pathname === '/ventas'} 
             />
           </Link>
 
-          <Link href="/afiliacion" onClick={() => setIsOpen(false)}>
+          <Link href="/transcurso" onClick={() => setIsOpen(false)}>
             <NavItem 
               icon={<ClipboardClock size={18} />} 
-              label="Afiliación a agentes" 
-              active={pathname === '/afiliacion'} 
+              label="Sala de espera" 
+              active={pathname === '/transcurso'} 
             />
           </Link>
 

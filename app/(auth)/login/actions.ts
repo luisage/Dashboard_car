@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma"
 import bcrypt from "bcryptjs"
 
 export async function registrarUsuario(formData: any) {
-  const { email, password, name } = formData
+  const { usuario, password, name } = formData
 
   // 1. Encriptar la contraseña para guardarla
   const hashedPassword = await bcrypt.hash(password, 10)
@@ -11,7 +11,7 @@ export async function registrarUsuario(formData: any) {
   try {
     const nuevoUsuario = await prisma.user.create({
       data: {
-        email: email,
+        usuario: usuario,
         name: name,
         password: hashedPassword, // Aquí guardamos el hash
       },
@@ -19,6 +19,6 @@ export async function registrarUsuario(formData: any) {
     return { success: true }
   } catch (error) {
     console.log(error)
-    return { success: false, error: "El email ya existe o hay un error de red" }
+    return { success: false, error: "El usuario ya existe o hay un error de red" }
   }
 }

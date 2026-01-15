@@ -9,7 +9,7 @@ export async function enviarComentario(texto: string) {
   if (!session?.user?.email) return { error: "No autorizado" }
 
   const usuario = await prisma.user.findUnique({
-    where: { email: session.user.email }
+    where: { usuario: session.user.email }
   })
 
   if (!usuario) return { error: "Usuario no encontrado" }
@@ -30,7 +30,7 @@ export async function eliminarComentario(id: number) {
   
   // 1. Buscamos al usuario que intenta borrar
   const usuario = await prisma.user.findUnique({
-    where: { email: session?.user?.email || "" }
+    where: { usuario: session?.user?.name || "" }
   })
 
   // 2. Solo permitimos si es ADMIN

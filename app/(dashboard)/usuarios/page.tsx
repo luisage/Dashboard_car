@@ -36,17 +36,38 @@ export default async function Home({
               <form action={addUser} className="flex flex-col gap-4">
                 <input 
                   name="name" 
-                  placeholder="Nombre completo" 
+                  placeholder="Nombre" 
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" 
                   required 
                 />
                 <input 
-                  name="email" 
-                  type="email" 
-                  placeholder="Correo electrónico" 
+                  name="apellido" 
+                  placeholder="Apellidos" 
                   className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" 
                   required 
                 />
+                <input 
+                  name="usuario" 
+                  placeholder="Usuario" 
+                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" 
+                  required 
+                />
+                <input 
+                  name="contraseña"
+                  type='password' 
+                  placeholder="Contraseña" 
+                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" 
+                  required 
+                />
+                <select 
+                  name="role" 
+                  defaultValue="USER"
+                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none bg-white"
+                  required
+                  >
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                  </select>
 
                 <button 
                   type="submit" 
@@ -81,7 +102,7 @@ export default async function Home({
                     >
                       <div>
                         <h3 className="font-bold text-gray-900">{user.name}</h3>
-                        <p className="text-sm text-gray-600">{user.email} • {user.role ?? 'N/A'}</p>
+                        <p className="text-sm text-gray-600">{user.usuario} • {user.role ?? 'N/A'}</p>
                       </div>
                       <DeleteButton id={user.id} />
                     </div>
